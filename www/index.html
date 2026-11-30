@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Game Matematika Kelas 2 — latihan bangun datar, bangun ruang, pola, dan posisi untuk persiapan ujian.">
+<meta name="theme-color" content="#ff8a00">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ff8a00'/%3E%3Cpolygon points='50,18 82,78 18,78' fill='%23fff'/%3E%3Ccircle cx='50' cy='62' r='7' fill='%23ff8a00'/%3E%3C/svg%3E">
+<title>Game Matematika Kelas 2</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#fff7e8; --surface:#ffffff; --ink:#2b2118; --ink-soft:#6b5a44;
+  --line:#f0ddba; --orange:#ff8a00; --orange-deep:#d96e00; --green:#1d9e57;
+  --green-deep:#0f7a3e; --green-soft:#dff5e6; --blue:#1f6fd6; --blue-soft:#e2eefc;
+  --red:#d63a2f; --red-soft:#fde7e3; --yellow:#ffc531; --purple:#7c4dff;
+  --radius:18px; --shadow:0 2px 4px rgba(90,50,0,.08),0 10px 28px -14px rgba(90,50,0,.25);
+}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.5}
+button{font:inherit;cursor:pointer;min-height:48px}
+.wrap{max-width:620px;margin:0 auto;padding:0 14px 40px}
+header.top{display:flex;align-items:center;gap:10px;padding:16px 0 4px}
+.mascot{width:56px;height:56px;flex:0 0 56px;border-radius:50%;background:#fff;border:3px solid var(--orange);display:flex;align-items:center;justify-content:center;font-size:34px}
+header.top h1{font-size:1.25rem;line-height:1.2;margin:0}
+header.top p{margin:2px 0 0;color:var(--ink-soft);font-size:.88rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-top:14px}
+h2{font-size:1.15rem;margin:0 0 6px}
+.sub{color:var(--ink-soft);font-size:.93rem;margin:0 0 10px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:13px 16px;font-weight:800;font-size:1.02rem;color:#fff;background:var(--orange);box-shadow:0 4px 0 var(--orange-deep)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--orange-deep)}
+.btn.green{background:var(--green);box-shadow:0 4px 0 var(--green-deep)}
+.btn.green:active{box-shadow:0 2px 0 var(--green-deep)}
+.btn.blue{background:var(--blue);box-shadow:0 4px 0 #1553a3}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn.small{width:auto;display:inline-block;padding:9px 16px;min-height:44px;font-size:.95rem}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row .btn{flex:1}
+/* level cards */
+.level{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:var(--radius);padding:14px;margin-top:10px;box-shadow:var(--shadow)}
+.level .ico{width:58px;height:58px;flex:0 0 58px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:30px;color:#fff}
+.level b{font-size:1.05rem;display:block}
+.level span{color:var(--ink-soft);font-size:.88rem}
+.level .best{margin-left:auto;flex:0 0 auto;text-align:right;font-size:.82rem;color:var(--ink-soft)}
+.level .best b{display:block;color:var(--orange-deep);font-size:1rem}
+.level.locked{opacity:.6}
+/* progress / play */
+.topbar{display:flex;align-items:center;gap:10px;margin-top:12px}
+.iconbtn{width:46px;height:46px;flex:0 0 46px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:20px;font-weight:800}
+.progress{flex:1;height:16px;background:#efe3c8;border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--green);border-radius:999px;transition:width .3s}
+.pill{background:var(--green);color:#fff;font-weight:800;border-radius:999px;padding:7px 13px;font-size:.9rem;white-space:nowrap}
+.scorebar{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.88rem;font-weight:700}
+.chip.streak{border-color:#ffb36b;color:#c25e00}
+.qvisual{background:#fff8ea;border:2px dashed #f2d9a4;border-radius:16px;padding:14px;margin:12px 0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.qvisual svg{max-width:100%;height:auto}
+.qlabel{background:#6b4a1f;color:#fff;border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:700}
+.qtext{font-size:1.28rem;font-weight:800;line-height:1.35;text-align:center;margin:10px 0 4px}
+.qhint{text-align:center;color:var(--ink-soft);font-size:.9rem;margin:0 0 6px}
+/* PILIHAN JAWABAN: hanya teks — tanpa gambar/emoji di tombol */
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px;font-size:1.08rem;font-weight:700;color:var(--ink);box-shadow:var(--shadow)}
+.opt .huruf{width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:#f3e8d2;color:#7a5a22;display:flex;align-items:center;justify-content:center;font-weight:800}
+.opt.correct{background:var(--green-soft);border-color:var(--green)}
+.opt.correct .huruf{background:var(--green);color:#fff}
+.opt.wrong{background:var(--red-soft);border-color:var(--red)}
+.opt.wrong .huruf{background:var(--red);color:#fff}
+.opt:disabled{opacity:1}
+.opt.dim{opacity:.45}
+.feedback{border-radius:16px;padding:14px;margin-top:14px;text-align:left}
+.feedback.ok{background:var(--green-soft);border:2px solid var(--green)}
+.feedback.no{background:var(--red-soft);border:2px solid var(--red)}
+.feedback b{font-size:1.1rem}
+.feedback p{margin:6px 0 0}
+/* denah */
+.denah{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.denah .cell{background:#eaf7e4;border:2px solid #9ecf8a;border-radius:12px;padding:8px 4px;text-align:center;min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.denah .cell svg{width:52px;height:52px}
+.denah .cell span{font-size:.78rem;font-weight:700;line-height:1.15}
+.denah .cell.hl{border-color:var(--orange);background:#fff1d6;box-shadow:0 0 0 3px #ffd08a}
+.denah .cell .ini{background:var(--orange);color:#fff;font-size:.68rem;border-radius:999px;padding:2px 8px;font-weight:800}
+.denah-cap{font-size:.88rem;font-weight:700;color:var(--ink-soft);text-align:center}
+.jalan{grid-column:1/4;background:#d9d9d9;border-radius:8px;text-align:center;font-weight:800;font-size:.85rem;padding:5px;color:#555}
+/* grid bernomor */
+.numgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
+.numgrid .cell{background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px 2px;text-align:center;position:relative;min-height:84px;display:flex;align-items:center;justify-content:center}
+.numgrid .cell svg{width:52px;height:52px}
+.numgrid .no{position:absolute;top:4px;left:6px;background:var(--ink);color:#fff;border-radius:50%;width:22px;height:22px;font-size:.78rem;font-weight:800;display:flex;align-items:center;justify-content:center}
+/* pola */
+.pattern{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.pattern .pitem{width:56px;height:56px;display:flex;align-items:center;justify-content:center}
+.pattern .pitem svg{width:52px;height:52px}
+.pattern .qmark{width:56px;height:56px;border:3px dashed var(--orange);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:800;color:var(--orange-deep)}
+.dot{width:46px;height:46px;border-radius:50%;border:3px solid rgba(0,0,0,.15)}
+/* tabel */
+table.ciri{border-collapse:collapse;width:100%;font-size:.95rem}
+table.ciri th,table.ciri td{border:2px solid #d8c49a;padding:8px;text-align:center}
+table.ciri th{background:#f7ecd4}
+table.ciri .tanya{background:#fff1d6;font-size:1.3rem;font-weight:800;color:var(--orange-deep)}
+/* scene posisi */
+.scene{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%}
+.scene .srow{display:flex;align-items:center;justify-content:center;gap:18px}
+.scene svg{width:84px;height:84px}
+.scene .arrow{font-size:1.6rem;font-weight:800;color:var(--blue)}
+.scene .cap{font-size:.9rem;font-weight:700}
+/* belajar */
+.flip{perspective:800px;width:100%;margin-top:10px}
+.flip-in{position:relative;min-height:170px;transform-style:preserve-3d;transition:transform .5s}
+.flip.flipped .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.face.back{transform:rotateY(180deg);background:var(--blue-soft);justify-content:flex-start;text-align:left}
+.face svg{width:74px;height:74px}
+.face b{font-size:1.05rem}
+.face small{color:var(--ink-soft)}
+/* hasil */
+.result{text-align:center}
+.stars{font-size:2.6rem;letter-spacing:6px;margin:6px 0}
+.bigscore{font-size:2rem;font-weight:800;color:var(--orange-deep)}
+.hidden{display:none!important}
+footer{margin-top:26px;text-align:center;color:var(--ink-soft);font-size:.82rem}
+footer button{border:0;background:none;color:var(--blue);font-weight:700;text-decoration:underline;min-height:32px}
+#confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+#confetti i{position:absolute;top:-14px;width:10px;height:16px;opacity:.95;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.update-banner{background:var(--blue-soft);border:2px solid var(--blue);border-radius:14px;padding:12px;margin-top:12px;font-weight:700}
+@media (max-width:380px){.qtext{font-size:1.15rem}.opt{font-size:1rem;padding:12px}}
+</style>
+</head>
+<body>
+<div id="confetti"></div>
+<div class="wrap">
+<header class="top">
+  <div class="mascot" aria-hidden="true">🦉</div>
+  <div><h1>Game Matematika Kelas 2</h1><p>Bu Burung Hantu menemani latihan persiapan ujian — bangun datar, bangun ruang, pola, dan posisi.</p></div>
+</header>
+<div id="updateBanner" class="update-banner hidden"></div>
+<main id="app"></main>
+<footer>
+  <div>Game Matematika Kelas 2 • v<span id="ver">1.0.0</span> • Soal dari kisi-kisi Latihan Soal Matematika Kelas 2</div>
+  <div><button id="checkUpdate" type="button">Periksa Pembaruan</button> • <span id="updStatus"></span></div>
+</footer>
+</div>
+<script>
+"use strict";
+const APP_VERSION="1.0.0";
+const REPO="elhakim45/game-matematika-kelas-2";
+document.getElementById("ver").textContent=APP_VERSION;
+</script>
+<script>
+/* ===== Gambar SVG — setiap gambar harus cocok dengan label & pernyataan soal ===== */
+function S(inner){return '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img">'+inner+'</svg>';}
+const ART={
+tri:()=>S('<polygon points="60,12 108,102 12,102" fill="#ffcf3f" stroke="#b8860b" stroke-width="4" stroke-linejoin="round"/>'),
+sq:()=>S('<rect x="18" y="18" width="84" height="84" rx="6" fill="#4da3ff" stroke="#1553a3" stroke-width="4"/>'),
+circ:()=>S('<circle cx="60" cy="60" r="46" fill="#ff6b6b" stroke="#b03030" stroke-width="4"/>'),
+rect:()=>S('<rect x="10" y="30" width="100" height="60" rx="6" fill="#4da3ff" stroke="#1553a3" stroke-width="4"/>'),
+coin:()=>S('<circle cx="60" cy="60" r="46" fill="#ffd94d" stroke="#b8860b" stroke-width="5"/><circle cx="60" cy="60" r="32" fill="none" stroke="#b8860b" stroke-width="3"/><text x="60" y="76" font-size="38" font-weight="800" text-anchor="middle" fill="#8a6100">Rp</text>'),
+president:()=>S('<rect x="8" y="6" width="104" height="108" rx="4" fill="#b07a3e"/><rect x="16" y="14" width="88" height="92" fill="#fdf3d8"/><circle cx="60" cy="52" r="20" fill="#f2c89b"/><path d="M40 46 Q60 22 80 46 L78 40 Q60 26 42 40 Z" fill="#222"/><rect x="38" y="34" width="44" height="10" rx="5" fill="#222"/><circle cx="52" cy="52" r="2.4" fill="#222"/><circle cx="68" cy="52" r="2.4" fill="#222"/><path d="M52 64 Q60 70 68 64" stroke="#a34d2d" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M28 106 Q30 76 60 74 Q90 76 92 106 Z" fill="#2b3a55"/><path d="M54 76 L60 84 L66 76 L66 106 L54 106 Z" fill="#fff"/><polygon points="60,84 66,92 60,106 54,92" fill="#d63a2f"/>'),
+house:()=>S('<rect x="28" y="58" width="64" height="46" fill="#ffe1a8" stroke="#8a6100" stroke-width="3"/><polygon points="18,62 60,22 102,62" fill="#e05252" stroke="#8a2a2a" stroke-width="3" stroke-linejoin="round"/><rect x="52" y="76" width="16" height="28" fill="#7a4a21"/><rect x="36" y="68" width="12" height="12" fill="#bfe3ff" stroke="#1553a3" stroke-width="2"/><rect x="72" y="68" width="12" height="12" fill="#bfe3ff" stroke="#1553a3" stroke-width="2"/>'),
+bike:()=>S('<circle cx="32" cy="82" r="22" fill="none" stroke="#222" stroke-width="5"/><circle cx="88" cy="82" r="22" fill="none" stroke="#222" stroke-width="5"/><path d="M32 82 L52 52 L74 52 L88 82 M52 52 L44 82 M74 52 L60 82" stroke="#d63a2f" stroke-width="4" fill="none"/><path d="M48 44 L60 44" stroke="#222" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="44" r="4" fill="#222"/>'),
+clock:()=>S('<circle cx="60" cy="60" r="46" fill="#fff" stroke="#333" stroke-width="5"/><circle cx="60" cy="60" r="5" fill="#333"/><path d="M60 60 L60 28 M60 60 L80 72" stroke="#333" stroke-width="5" stroke-linecap="round"/><path d="M60 18 L60 24 M60 96 L60 102 M18 60 L24 60 M96 60 L102 60" stroke="#333" stroke-width="4" stroke-linecap="round"/>'),
+book:()=>S('<rect x="18" y="16" width="84" height="88" rx="6" fill="#2f9e57" stroke="#0f7a3e" stroke-width="3"/><rect x="28" y="28" width="64" height="10" fill="#fff"/><rect x="28" y="46" width="64" height="5" fill="#cfeeda" /><rect x="28" y="58" width="64" height="5" fill="#cfeeda"/><rect x="28" y="70" width="40" height="5" fill="#cfeeda"/><path d="M60 16 L60 104" stroke="#0f7a3e" stroke-width="3"/>'),
+can:()=>S('<rect x="34" y="26" width="52" height="72" rx="8" fill="#c0c8d0" stroke="#5a6b7a" stroke-width="3"/><ellipse cx="60" cy="26" rx="26" ry="8" fill="#e8edf1" stroke="#5a6b7a" stroke-width="3"/><rect x="34" y="52" width="52" height="22" fill="#e05252"/><text x="60" y="68" font-size="13" font-weight="800" text-anchor="middle" fill="#fff">BISKUIT</text>'),
+fridge:()=>S('<rect x="36" y="10" width="48" height="100" rx="6" fill="#dfe8f2" stroke="#5a6b7a" stroke-width="3"/><path d="M36 44 L84 44" stroke="#5a6b7a" stroke-width="3"/><rect x="72" y="20" width="5" height="14" rx="2" fill="#5a6b7a"/><rect x="72" y="54" width="5" height="14" rx="2" fill="#5a6b7a"/><circle cx="46" cy="27" r="4" fill="#7cbaff"/>'),
+pingpong:()=>S('<circle cx="60" cy="60" r="44" fill="#fff" stroke="#e08a00" stroke-width="4"/><path d="M30 40 Q60 60 90 40" stroke="#e08a00" stroke-width="3" fill="none"/><ellipse cx="48" cy="48" rx="12" ry="7" fill="#ffe9b0" transform="rotate(-25 48 48)"/>'),
+caping:()=>S('<path d="M60 14 L108 84 Q60 98 12 84 Z" fill="#e8c97a" stroke="#8a6100" stroke-width="3" stroke-linejoin="round"/><path d="M60 14 L60 88 M38 44 L82 44 M26 64 L94 64" stroke="#b8860b" stroke-width="2"/><path d="M12 84 Q60 98 108 84" stroke="#8a6100" stroke-width="3" fill="none"/>'),
+partyhat:()=>S('<polygon points="60,8 96,100 24,100" fill="#ff5fa2" stroke="#a3134f" stroke-width="3" stroke-linejoin="round"/><path d="M40 52 L80 52 M32 74 L88 74" stroke="#ffd94d" stroke-width="6"/><circle cx="60" cy="8" r="9" fill="#ffd94d" stroke="#a3134f" stroke-width="2"/><circle cx="48" cy="62" r="4" fill="#fff"/><circle cx="70" cy="62" r="4" fill="#fff"/>'),
+marble:()=>S('<circle cx="60" cy="60" r="44" fill="#bfe3ff" stroke="#1553a3" stroke-width="4"/><path d="M28 62 Q50 30 84 52 Q92 62 78 78 Q50 96 28 62" fill="#4da3ff" opacity=".65"/><ellipse cx="46" cy="42" rx="12" ry="7" fill="#fff" opacity=".85" transform="rotate(-25 46 42)"/>'),
+dice:()=>S('<rect x="20" y="20" width="80" height="80" rx="14" fill="#fff" stroke="#222" stroke-width="4"/><circle cx="42" cy="42" r="8" fill="#222"/><circle cx="78" cy="42" r="8" fill="#222"/><circle cx="60" cy="60" r="8" fill="#d63a2f"/><circle cx="42" cy="78" r="8" fill="#222"/><circle cx="78" cy="78" r="8" fill="#222"/>'),
+icecream:()=>S('<path d="M28 52 L92 52 L60 108 Z" fill="#e8a34d" stroke="#8a6100" stroke-width="3" stroke-linejoin="round"/><path d="M40 66 L80 66 M48 82 L72 82" stroke="#b8860b" stroke-width="2"/><circle cx="60" cy="36" r="26" fill="#ff9ecf" stroke="#a3134f" stroke-width="3"/><circle cx="60" cy="14" r="6" fill="#d63a2f"/>'),
+table:()=>S('<rect x="12" y="30" width="96" height="12" rx="3" fill="#8a5a21" stroke="#5e3c12" stroke-width="3"/><rect x="16" y="44" width="88" height="8" fill="#a06a2c"/><rect x="22" y="52" width="8" height="52" fill="#6b4423"/><rect x="90" y="52" width="8" height="52" fill="#6b4423"/><rect x="30" y="80" width="60" height="6" fill="#6b4423"/>'),
+church:()=>S('<rect x="30" y="52" width="60" height="54" fill="#ffe9c4" stroke="#8a6100" stroke-width="3"/><polygon points="24,56 60,26 96,56" fill="#e05252" stroke="#8a2a2a" stroke-width="3" stroke-linejoin="round"/><rect x="52" y="30" width="16" height="14" fill="#fff" stroke="#8a6100" stroke-width="2"/><path d="M60 30 L60 18 M54 24 L66 24" stroke="#8a6100" stroke-width="3"/><rect x="53" y="78" width="14" height="28" fill="#7a4a21"/>'),
+school:()=>S('<rect x="22" y="46" width="76" height="58" fill="#ffe1a8" stroke="#8a6100" stroke-width="3"/><polygon points="16,50 60,20 104,50" fill="#e05252" stroke="#8a2a2a" stroke-width="3" stroke-linejoin="round"/><circle cx="60" cy="34" r="10" fill="#fff" stroke="#333" stroke-width="3"/><path d="M60 34 L60 27 M60 34 L65 37" stroke="#333" stroke-width="2" stroke-linecap="round"/><rect x="52" y="76" width="16" height="28" fill="#2f7fd6"/><rect x="30" y="58" width="12" height="12" fill="#bfe3ff" stroke="#1553a3" stroke-width="2"/><rect x="78" y="58" width="12" height="12" fill="#bfe3ff" stroke="#1553a3" stroke-width="2"/>'),
+mosque:()=>S('<rect x="26" y="58" width="68" height="48" fill="#ffe9c4" stroke="#8a6100" stroke-width="3"/><path d="M60 22 Q82 44 82 58 L38 58 Q38 44 60 22" fill="#ffc531" stroke="#b8860b" stroke-width="3"/><circle cx="60" cy="14" r="4" fill="#b8860b"/><rect x="18" y="34" width="10" height="72" fill="#ffe9c4" stroke="#8a6100" stroke-width="2"/><rect x="92" y="34" width="10" height="72" fill="#ffe9c4" stroke="#8a6100" stroke-width="2"/><circle cx="23" cy="30" r="6" fill="#ffc531"/><circle cx="97" cy="30" r="6" fill="#ffc531"/><rect x="53" y="80" width="14" height="26" fill="#7a4a21"/>'),
+field:()=>S('<rect x="8" y="26" width="104" height="68" rx="4" fill="#4caf50" stroke="#2e7d32" stroke-width="3"/><path d="M60 26 L60 94 M8 26 L112 26 L112 94 L8 94" fill="none" stroke="#fff" stroke-width="3"/><circle cx="60" cy="60" r="16" fill="none" stroke="#fff" stroke-width="3"/><path d="M8 44 L22 44 L22 76 L8 76 M112 44 L98 44 L98 76 L112 76" fill="none" stroke="#fff" stroke-width="3"/><circle cx="60" cy="60" r="5" fill="#fff"/>'),
+doni:()=>S('<rect x="28" y="58" width="64" height="46" fill="#cfeeda" stroke="#0f7a3e" stroke-width="3"/><polygon points="18,62 60,22 102,62" fill="#2f9e57" stroke="#0f7a3e" stroke-width="3" stroke-linejoin="round"/><rect x="52" y="76" width="16" height="28" fill="#7a4a21"/><rect x="36" y="68" width="12" height="12" fill="#bfe3ff" stroke="#1553a3" stroke-width="2"/>'),
+posronda:()=>S('<rect x="30" y="48" width="60" height="56" fill="#ffe1a8" stroke="#8a6100" stroke-width="3"/><polygon points="24,52 60,26 96,52" fill="#8a5a21" stroke="#5e3c12" stroke-width="3" stroke-linejoin="round"/><rect x="52" y="72" width="16" height="32" fill="#7a4a21"/><rect x="36" y="58" width="12" height="10" fill="#bfe3ff" stroke="#1553a3" stroke-width="2"/><rect x="72" y="58" width="12" height="10" fill="#bfe3ff" stroke="#1553a3" stroke-width="2"/>'),
+eraser:()=>S('<rect x="16" y="44" width="88" height="34" rx="8" fill="#ff8fb0" stroke="#a3134f" stroke-width="3"/><rect x="16" y="44" width="34" height="34" rx="8" fill="#4da3ff"/><rect x="50" y="44" width="54" height="34" rx="0" fill="#ff8fb0"/>'),
+pen:()=>S('<path d="M28 96 L84 30 L96 42 L40 104 L24 108 Z" fill="#1f6fd6" stroke="#1553a3" stroke-width="3" stroke-linejoin="round"/><polygon points="24,108 28,96 40,104" fill="#ffd94d"/><circle cx="88" cy="34" r="4" fill="#fff"/>'),
+pencil:()=>S('<rect x="16" y="52" width="72" height="16" rx="4" fill="#ffc531" stroke="#b8860b" stroke-width="3"/><polygon points="88,52 110,60 88,68" fill="#f2c89b" stroke="#8a6100" stroke-width="2"/><polygon points="102,57 110,60 102,63" fill="#333"/><rect x="8" y="52" width="10" height="16" fill="#ff8fb0"/>'),
+ruler:()=>S('<polygon points="22,100 98,100 22,26" fill="#ffd94d" stroke="#b8860b" stroke-width="3" stroke-linejoin="round"/><path d="M40 100 L40 88 M58 100 L58 88 M76 100 L76 88" stroke="#b8860b" stroke-width="2"/>'),
+guitar:()=>S('<circle cx="46" cy="78" r="28" fill="#e8a34d" stroke="#8a6100" stroke-width="3"/><circle cx="46" cy="78" r="10" fill="#5e3c12"/><rect x="62" y="34" width="34" height="10" rx="4" fill="#6b4423" transform="rotate(-38 62 34)"/><path d="M62 44 L46 70 M70 38 L54 64" stroke="#333" stroke-width="2"/><circle cx="94" cy="18" r="7" fill="#6b4423"/>'),
+bag:()=>S('<rect x="26" y="40" width="68" height="62" rx="10" fill="#7c4dff" stroke="#4a1fb8" stroke-width="3"/><path d="M44 40 Q44 22 60 22 Q76 22 76 40" fill="none" stroke="#4a1fb8" stroke-width="5"/><rect x="26" y="62" width="68" height="12" fill="#5b2fd6"/><rect x="52" y="66" width="16" height="10" rx="3" fill="#ffd94d"/>'),
+globe:()=>S('<circle cx="60" cy="52" r="36" fill="#7cc4ff" stroke="#1553a3" stroke-width="3"/><path d="M34 44 Q48 34 58 44 Q52 58 40 58 Z M66 38 Q84 40 84 54 Q72 62 66 52 Z M44 72 Q60 66 76 74 Q66 84 52 82 Z" fill="#4caf50"/><path d="M60 88 L60 102 M40 102 L80 102" stroke="#8a6100" stroke-width="4" stroke-linecap="round"/>'),
+wardrobe:()=>S('<rect x="26" y="14" width="68" height="94" rx="4" fill="#a06a2c" stroke="#5e3c12" stroke-width="3"/><path d="M60 14 L60 108" stroke="#5e3c12" stroke-width="3"/><circle cx="54" cy="62" r="4" fill="#ffd94d"/><circle cx="66" cy="62" r="4" fill="#ffd94d"/><rect x="26" y="14" width="68" height="10" fill="#8a5a21"/>'),
+chair:()=>S('<rect x="30" y="26" width="52" height="8" rx="3" fill="#8a5a21"/><rect x="30" y="34" width="8" height="34" fill="#6b4423"/><rect x="26" y="62" width="60" height="10" rx="4" fill="#a06a2c" stroke="#5e3c12" stroke-width="2"/><rect x="32" y="72" width="8" height="34" fill="#6b4423"/><rect x="76" y="72" width="8" height="34" fill="#6b4423"/><rect x="30" y="92" width="54" height="6" fill="#6b4423"/>'),
+alarm:()=>S('<circle cx="60" cy="62" r="38" fill="#fff" stroke="#d63a2f" stroke-width="5"/><circle cx="60" cy="62" r="4" fill="#333"/><path d="M60 62 L60 36 M60 62 L78 72" stroke="#333" stroke-width="4" stroke-linecap="round"/><path d="M30 32 L22 22 M90 32 L98 22" stroke="#d63a2f" stroke-width="5" stroke-linecap="round"/><path d="M36 102 L84 102" stroke="#d63a2f" stroke-width="5" stroke-linecap="round"/>'),
+ball:()=>S('<circle cx="60" cy="60" r="44" fill="#fff" stroke="#333" stroke-width="3"/><polygon points="60,42 76,54 70,74 50,74 44,54" fill="#333"/><path d="M60 42 L60 20 M76 54 L96 48 M70 74 L82 92 M50 74 L38 92 M44 54 L24 48" stroke="#333" stroke-width="3"/>'),
+cube:()=>S('<polygon points="60,14 104,38 104,84 60,108 16,84 16,38" fill="#ffd94d" stroke="#b8860b" stroke-width="3" stroke-linejoin="round"/><path d="M60 14 L60 60 L104 38 M60 60 L16 38 M60 60 L60 108" stroke="#b8860b" stroke-width="2" fill="none"/>'),
+cuboid:()=>S('<polygon points="28,44 92,44 104,62 104,92 40,92 28,76" fill="#ff9a3d" stroke="#a34d00" stroke-width="3" stroke-linejoin="round"/><path d="M28 44 L40 28 L104 28 L104 62 M40 28 L40 92" stroke="#a34d00" stroke-width="2" fill="none"/>'),
+cylinder:()=>S('<ellipse cx="60" cy="28" rx="34" ry="12" fill="#e8edf1" stroke="#5a6b7a" stroke-width="3"/><path d="M26 28 L26 92 Q26 104 60 104 Q94 104 94 92 L94 28" fill="#7cc4ff" stroke="#1553a3" stroke-width="3"/><path d="M26 28 Q26 40 60 40 Q94 40 94 28" fill="none" stroke="#1553a3" stroke-width="2"/>'),
+sphere:()=>S('<circle cx="60" cy="60" r="44" fill="#ff8fb0" stroke="#a3134f" stroke-width="3"/><ellipse cx="46" cy="44" rx="13" ry="8" fill="#fff" opacity=".8" transform="rotate(-25 46 44)"/>'),
+cone:()=>S('<polygon points="60,12 100,100 20,100" fill="#e8c97a" stroke="#8a6100" stroke-width="3" stroke-linejoin="round"/><ellipse cx="60" cy="100" rx="40" ry="8" fill="#d9b45c" stroke="#8a6100" stroke-width="2"/>'),
+rubik:()=>S('<rect x="24" y="24" width="72" height="72" rx="8" fill="#222" stroke="#111" stroke-width="3"/><rect x="28" y="28" width="20" height="20" fill="#e05252"/><rect x="52" y="28" width="20" height="20" fill="#ffd94d"/><rect x="76" y="28" width="20" height="20" fill="#4da3ff"/><rect x="28" y="52" width="20" height="20" fill="#4caf50"/><rect x="52" y="52" width="20" height="20" fill="#fff"/><rect x="76" y="52" width="20" height="20" fill="#ff8a00"/><rect x="28" y="76" width="20" height="20" fill="#ff8a00"/><rect x="52" y="76" width="20" height="20" fill="#4da3ff"/><rect x="76" y="76" width="20" height="20" fill="#e05252"/>'),
+bottle:()=>S('<rect x="48" y="14" width="24" height="12" rx="3" fill="#1f6fd6"/><rect x="44" y="26" width="32" height="78" rx="10" fill="#bfe3ff" stroke="#1553a3" stroke-width="3"/><rect x="44" y="52" width="32" height="22" fill="#fff"/>')
+};
+function art(k){return ART[k]?ART[k]():"";}
+function shapeSVG(kind,color){
+  if(kind==="tri")return S('<polygon points="60,12 108,102 12,102" fill="'+color+'" stroke="#7a5a22" stroke-width="4" stroke-linejoin="round"/>');
+  if(kind==="sq")return S('<rect x="18" y="18" width="84" height="84" rx="6" fill="'+color+'" stroke="#1553a3" stroke-width="4"/>');
+  if(kind==="rect")return S('<rect x="10" y="30" width="100" height="60" rx="6" fill="'+color+'" stroke="#1553a3" stroke-width="4"/>');
+  return S('<circle cx="60" cy="60" r="46" fill="'+color+'" stroke="#b03030" stroke-width="4"/>');
+}
+</script>
+<script>
+/* ===== Bank soal — setia pada kisi-kisi Latihan Soal Matematika Kelas 2 =====
+   ATURAN: pilihan jawaban HANYA kata (teks). Tidak ada gambar/emoji di tombol jawaban.
+   Gambar hanya di area soal (konteks), bukan di jawaban. */
+const LEVELS=[
+ {id:"datar", name:"Bangun Datar", icon:"🔺", color:"#ff8a00", desc:"Segitiga, segiempat, lingkaran — dan benda di sekitarmu."},
+ {id:"ruang", name:"Bangun Ruang", icon:"🎲", color:"#1f6fd6", desc:"Kubus, balok, tabung, bola, kerucut."},
+ {id:"pola", name:"Pola Seru", icon:"🎨", color:"#d63a8f", desc:"Tebak pola bangun dan pola warna selanjutnya."},
+ {id:"posisi", name:"Posisi & Arah", icon:"🧭", color:"#1d9e57", desc:"Kiri, kanan, atas, bawah, depan — dari sudut pembaca."},
+ {id:"ujian", name:"Ujian Campuran", icon:"⭐", color:"#7c4dff", desc:"12 soal acak dari semua level. Siap ujian?"}
+];
+/* grid bernomor 1-8 (soal 2-4 kisi-kisi): 1 persegi, 2 persegi panjang, 3 lingkaran,
+   4 segitiga, 5 segitiga, 6 lingkaran, 7 persegi, 8 persegi panjang */
+const GRID8=[["sq","Segiempat"],["rect","Segiempat"],["circ","Lingkaran"],["tri","Segitiga"],["tri","Segitiga"],["circ","Lingkaran"],["sq","Segiempat"],["rect","Segiempat"]];
+const Q={
+datar:[
+ {id:"d1", q:"Bangun yang memiliki tiga sudut disebut ...", v:{t:"art",k:"tri"}, o:["Segitiga","Segiempat","Lingkaran"], a:0, e:"Segitiga punya 3 sisi, 3 titik sudut, dan 3 sudut."},
+ {id:"d2", q:"Perhatikan gambar bernomor berikut! Yang termasuk bangun datar segiempat adalah nomor ...", v:{t:"grid"}, o:["1, 2, 3","1, 2, 7, 8","3, 4, 5"], a:1, e:"Nomor 1, 2, 7, dan 8 berbentuk segiempat: persegi dan persegi panjang."},
+ {id:"d3", q:"Bangun datar yang tidak memiliki titik sudut pada gambar di atas adalah nomor ...", v:{t:"grid"}, o:["Nomor 1","Nomor 2","Nomor 3"], a:1, e:"Nomor 2 adalah lingkaran. Lingkaran tidak memiliki titik sudut."},
+ {id:"d4", q:"Gambar bangun datar bernomor 4, 5, dan 6 adalah ...", v:{t:"grid"}, o:["Segitiga","Segiempat","Lingkaran"], a:0, e:"Nomor 4, 5, dan 6 semuanya segitiga."},
+ {id:"d5", q:"Uang koin berbentuk bangun datar ...", v:{t:"art",k:"coin",label:"Uang koin"}, o:["Segitiga","Lingkaran","Segiempat"], a:1, e:"Uang koin itu bundar, bentuknya lingkaran."},
+ {id:"d6", q:"Bingkai foto Pak Presiden berbentuk bangun datar ...", v:{t:"art",k:"president",label:"Foto Pak Presiden"}, o:["Segitiga","Lingkaran","Segiempat"], a:2, e:"Bingkai foto itu bersisi empat, bentuknya segiempat."},
+ {id:"d7", q:"Atap rumah berbentuk bangun datar ...", v:{t:"art",k:"house",label:"Atap rumah"}, o:["Segitiga","Lingkaran","Segiempat"], a:0, e:"Atap rumah berbentuk segitiga."},
+ {id:"d8", q:"Bagian sepeda yang berbentuk lingkaran adalah bagian ...", v:{t:"art",k:"bike",label:"Sepeda"}, o:["Sadel tempat duduk","Roda","Stang pegangan tangan"], a:1, e:"Roda sepeda itu bundar, bentuknya lingkaran."},
+ {id:"d9", q:"Jam dinding di kelas 2A berbentuk ...", v:{t:"art",k:"clock",label:"Jam dinding"}, o:["Segitiga","Lingkaran","Segiempat"], a:1, e:"Jam dinding itu bundar, bentuknya lingkaran."},
+ {id:"d10", q:"Lengkapilah tabel berikut! Segitiga memiliki banyak sisi ...", v:{t:"table"}, o:["2 sisi","3 sisi","4 sisi"], a:1, e:"Segitiga punya 3 sisi, 3 titik sudut, dan 3 sudut."},
+ {id:"d11", q:"Buku tulis berbentuk bangun datar ...", v:{t:"art",k:"book",label:"Buku tulis"}, o:["Segitiga","Lingkaran","Segiempat"], a:2, e:"Buku tulis bersisi empat, bentuknya segiempat."}
+],
+ruang:[
+ {id:"r1", q:"Kaleng biskuit berbentuk bangun ruang ...", v:{t:"art",k:"can",label:"Kaleng biskuit"}, o:["Kerucut","Balok","Tabung"], a:2, e:"Kaleng biskuit bentuknya tabung."},
+ {id:"r2", q:"Kulkas di rumahmu berbentuk bangun ruang ...", v:{t:"art",k:"fridge",label:"Kulkas"}, o:["Balok","Kubus","Bola"], a:0, e:"Kulkas bentuknya balok."},
+ {id:"r3", q:"Bola ping pong berbentuk bangun ruang ...", v:{t:"art",k:"pingpong",label:"Bola ping pong"}, o:["Tabung","Bola","Kerucut"], a:1, e:"Bola ping pong bentuknya bola."},
+ {id:"r4", q:"Caping berbentuk bangun ruang ...", v:{t:"art",k:"caping",label:"Caping"}, o:["Tabung","Bola","Kerucut"], a:2, e:"Caping itu seperti topi kerucut."},
+ {id:"r5", q:"Perhatikan gambar bernomor berikut! Bangun ruang yang memiliki titik puncak ditunjukkan nomor ...", v:{t:"num3"}, o:["Nomor 1","Nomor 3","Nomor 2"], a:1, e:"Nomor 3 adalah kerucut. Kerucut punya titik puncak di atas."},
+ {id:"r6", q:"Bangun ruang yang memiliki 12 rusuk adalah ...", v:{t:"art2",k1:"cuboid",k2:"cube",l1:"Balok",l2:"Kubus"}, o:["Bola dan tabung","Balok dan kubus","Kerucut dan bola"], a:1, e:"Balok dan kubus sama-sama punya 12 rusuk."},
+ {id:"r7", q:"Bangun ruang yang tidak memiliki titik sudut adalah ...", v:{t:"art",k:"sphere",label:"Bola"}, o:["Balok","Bola","Kubus"], a:1, e:"Bola itu bulat semua, tidak punya titik sudut."},
+ {id:"r8", q:"Bangun ruang yang alasnya berbentuk lingkaran adalah ...", v:{t:"art2",k1:"cylinder",k2:"cone",l1:"Tabung",l2:"Kerucut"}, o:["Tabung dan kerucut","Balok dan kubus","Kubus dan bola"], a:0, e:"Tabung dan kerucut alasnya sama-sama lingkaran."},
+ {id:"r9", q:"Bangun ruang yang memiliki 6 sisi disebut ...", v:{t:"art",k:"cube",label:"Kubus"}, o:["Kubus","Tabung","Kerucut"], a:0, e:"Kubus punya 6 sisi yang semuanya persegi."},
+ {id:"r10", q:"Adi berulang tahun yang ke-8. Topi ulang tahun Adi berbentuk bangun ...", v:{t:"art",k:"partyhat",label:"Topi ulang tahun"}, o:["Bola","Kerucut","Tabung"], a:1, e:"Topi ulang tahun yang tinggi itu bentuknya kerucut."},
+ {id:"r11", q:"Kelereng merupakan salah satu contoh benda yang berbentuk ...", v:{t:"art",k:"marble",label:"Kelereng"}, o:["Bola","Kubus","Tabung"], a:0, e:"Kelereng itu bulat, bentuknya bola."},
+ {id:"r12", q:"Contoh benda yang berbentuk kubus adalah ...", v:{t:"art",k:"dice",label:"Dadu"}, o:["Bola","Dadu","Caping"], a:1, e:"Dadu bentuknya kubus."},
+ {id:"r13", q:"Es krim cone berbentuk bangun ruang ...", v:{t:"art",k:"icecream",label:"Es krim cone"}, o:["Bola","Balok","Kerucut"], a:2, e:"Cone es krim bentuknya kerucut."}
+],
+pola:[
+ {id:"p1", q:"Pola nama bangun di atas adalah ... Lingkaran, lingkaran, segitiga, lingkaran, lingkaran, ... Bangun selanjutnya adalah ...", v:{t:"pattern",items:[["circ","#ff6b6b"],["circ","#ff6b6b"],["tri","#ffcf3f"],["circ","#ff6b6b"],["circ","#ff6b6b"]]}, o:["Segitiga","Lingkaran","Segiempat"], a:0, e:"Polanya berulang: lingkaran, lingkaran, segitiga. Jadi setelah dua lingkaran, giliran segitiga."},
+ {id:"p2", q:"Urutan pola warna: Merah – Hijau – Kuning – Merah – Hijau – Kuning – ... Warna selanjutnya adalah ...", v:{t:"dots",colors:["#e05252","#2f9e57","#ffc531","#e05252","#2f9e57","#ffc531"]}, o:["Merah","Hijau","Kuning"], a:0, e:"Polanya berulang: Merah, Hijau, Kuning. Setelah Kuning, kembali ke Merah."},
+ {id:"p3", q:"Perhatikan pola bangun di atas! Bangun selanjutnya untuk melengkapi pola adalah ...", v:{t:"pattern",items:[["tri","#ffcf3f"],["circ","#ff6b6b"],["tri","#ffcf3f"],["circ","#ff6b6b"]]}, o:["Segitiga","Lingkaran","Segiempat"], a:0, e:"Polanya selang-seling: segitiga, lingkaran, segitiga, lingkaran. Berikutnya segitiga."},
+ {id:"p4", q:"Perhatikan pola bangun di atas! Bangun selanjutnya adalah ...", v:{t:"pattern",items:[["sq","#4da3ff"],["tri","#ffcf3f"],["sq","#4da3ff"],["tri","#ffcf3f"]]}, o:["Segiempat","Segitiga","Lingkaran"], a:0, e:"Polanya selang-seling: segiempat, segitiga, segiempat, segitiga. Berikutnya segiempat."},
+ {id:"p5", q:"Urutan pola warna: Kuning – Merah – Kuning – Merah – ... Warna selanjutnya adalah ...", v:{t:"dots",colors:["#ffc531","#e05252","#ffc531","#e05252"]}, o:["Kuning","Merah","Hijau"], a:0, e:"Polanya selang-seling: Kuning, Merah, Kuning, Merah. Berikutnya Kuning."},
+ {id:"p6", q:"Perhatikan pola bangun ruang di atas! Bangun selanjutnya adalah ...", v:{t:"patternArt",items:["sphere","cylinder","sphere","cylinder"]}, o:["Bola","Tabung","Kerucut"], a:0, e:"Polanya selang-seling: bola, tabung, bola, tabung. Berikutnya bola."},
+ {id:"p7", q:"Perhatikan pola bangun di atas! Bangun selanjutnya adalah ...", v:{t:"pattern",items:[["tri","#ffcf3f"],["tri","#ffcf3f"],["circ","#ff6b6b"],["tri","#ffcf3f"],["tri","#ffcf3f"]]}, o:["Lingkaran","Segitiga","Segiempat"], a:0, e:"Polanya: segitiga, segitiga, lingkaran, lalu berulang. Berikutnya lingkaran."},
+ {id:"p8", q:"Perhatikan pola bangun di atas! Bangun selanjutnya adalah ...", v:{t:"pattern",items:[["sq","#4da3ff"],["sq","#4da3ff"],["tri","#ffcf3f"],["sq","#4da3ff"],["sq","#4da3ff"]]}, o:["Segitiga","Segiempat","Lingkaran"], a:0, e:"Polanya: segiempat, segiempat, segitiga, lalu berulang. Berikutnya segitiga."}
+],
+posisi:[
+ {id:"s1", q:"Manakah pernyataan yang benar sesuai gambar?", v:{t:"sceneV",top:"ball",topL:"Bola",bot:"table",botL:"Meja"}, o:["Bola di atas meja","Bola di samping meja","Bola di bawah meja"], a:0, e:"Bola ada di atas meja."},
+ {id:"s2", q:"Manakah pernyataan yang benar sesuai gambar?", v:{t:"sceneH",left:"ball",leftL:"Bola",right:"table",rightL:"Meja"}, o:["Bola di atas meja","Bola di samping meja","Bola di bawah meja"], a:1, e:"Bola ada di samping meja."},
+ {id:"s3", q:"Manakah pernyataan yang benar sesuai gambar?", v:{t:"sceneV",top:"table",topL:"Meja",bot:"ball",botL:"Bola"}, o:["Bola di atas meja","Bola di samping meja","Bola di bawah meja"], a:2, e:"Bola ada di bawah meja."},
+ {id:"s4", q:"Berdasarkan arah posisi pembaca, gereja berada di ... lapangan sepak bola.", v:{t:"sceneH",left:"church",leftL:"Gereja",right:"field",rightL:"Lapangan sepak bola"}, o:["Kiri","Kanan","Depan"], a:0, e:"Gereja ada di sebelah kiri lapangan sepak bola."},
+ {id:"s5", q:"Buku berada di ... penghapus.", v:{t:"sceneV",top:"book",topL:"Buku",bot:"eraser",botL:"Penghapus"}, o:["Bawah","Atas","Kanan"], a:1, e:"Buku ada di atas penghapus."},
+ {id:"s6", q:"Bolpoin berada di ... pensil.", v:{t:"sceneH",left:"pen",leftL:"Bolpoin",right:"pencil",rightL:"Pensil"}, o:["Kiri","Bawah","Kanan"], a:0, e:"Bolpoin ada di sebelah kiri pensil."},
+ {id:"s7", q:"Penggaris segitiga berada di ... buku tulis.", v:{t:"sceneV",top:"book",topL:"Buku tulis",bot:"ruler",botL:"Penggaris segitiga"}, o:["Kiri","Bawah","Kanan"], a:1, e:"Penggaris segitiga ada di bawah buku tulis."},
+ {id:"s8", q:"Perhatikan denah kampung berikut! Di depan Masjid adalah ...", v:{t:"denah",hl:"mosque"}, o:["Rumah Doni","SD Harapan Kita","Pos ronda"], a:0, e:"Di denah, tepat di bawah (depan) Masjid ada Rumah Doni."},
+ {id:"s9", q:"Perhatikan denah kampung berikut! Sebelah kanan SD Harapan Kita adalah ...", v:{t:"denah",hl:"school"}, o:["Masjid","Pos ronda","Lapangan sepak bola"], a:0, e:"Di denah, tepat di kanan SD Harapan Kita ada Masjid."},
+ {id:"s10", q:"Perhatikan denah kampung berikut! Di depan SD Harapan Kita adalah ...", v:{t:"denah",hl:"school"}, o:["Pos ronda","Rumah Doni","Masjid"], a:0, e:"Di denah, tepat di bawah (depan) SD Harapan Kita ada Pos ronda."},
+ {id:"s11", q:"Kursi berada di ... penggaris segitiga.", v:{t:"sceneH",left:"chair",leftL:"Kursi",right:"ruler",rightL:"Penggaris segitiga"}, o:["Kiri","Kanan","Bawah"], a:0, e:"Kursi ada di sebelah kiri penggaris segitiga."},
+ {id:"s12", q:"Jam weker berada di ... buku.", v:{t:"sceneH",left:"book",leftL:"Buku",right:"alarm",rightL:"Jam weker"}, o:["Kiri","Kanan","Bawah"], a:1, e:"Jam weker ada di sebelah kanan buku."}
+],
+ujian:[
+ {id:"u1", q:"Gitar berada di ... tas.", v:{t:"sceneH",left:"guitar",leftL:"Gitar",right:"bag",rightL:"Tas"}, o:["Kiri","Kanan","Bawah"], a:0, e:"Gitar ada di sebelah kiri tas."},
+ {id:"u2", q:"Tas berada di ... bola.", v:{t:"sceneH",left:"ball",leftL:"Bola",right:"bag",rightL:"Tas"}, o:["Kiri","Kanan","Atas"], a:1, e:"Tas ada di sebelah kanan bola."},
+ {id:"u3", q:"Globe berada di ... lemari.", v:{t:"sceneV",top:"globe",topL:"Globe",bot:"wardrobe",botL:"Lemari"}, o:["Atas","Bawah","Kanan"], a:0, e:"Globe ada di atas lemari."},
+ {id:"u4", q:"Apa persamaan kubus dan balok?", v:{t:"art2",k1:"cube",k2:"cuboid",l1:"Kubus",l2:"Balok"}, o:["Sama-sama memiliki 6 sisi","Sama-sama tidak memiliki titik sudut","Sama-sama alasnya berbentuk lingkaran"], a:0, e:"Kubus dan balok sama-sama memiliki 6 sisi dan 12 rusuk."}
+]};
+const LEARN=[
+ {k:"tri", name:"Segitiga", ciri:"3 sisi • 3 titik sudut • 3 sudut", contoh:"Atap rumah, penggaris segitiga"},
+ {k:"sq", name:"Segiempat", ciri:"4 sisi • 4 titik sudut • 4 sudut", contoh:"Buku tulis, bingkai foto"},
+ {k:"circ", name:"Lingkaran", ciri:"Tidak punya sisi lurus • tidak punya titik sudut", contoh:"Uang koin, jam dinding, roda sepeda"},
+ {k:"cube", name:"Kubus", ciri:"6 sisi • 12 rusuk • 8 titik sudut", contoh:"Dadu, rubik"},
+ {k:"cuboid", name:"Balok", ciri:"6 sisi • 12 rusuk • 8 titik sudut", contoh:"Kulkas, kotak biskuit"},
+ {k:"cylinder", name:"Tabung", ciri:"3 sisi • 2 rusuk lengkung • alas lingkaran", contoh:"Kaleng biskuit, botol minum"},
+ {k:"sphere", name:"Bola", ciri:"1 sisi lengkung • tidak punya titik sudut", contoh:"Bola ping pong, kelereng"},
+ {k:"cone", name:"Kerucut", ciri:"2 sisi • 1 titik puncak • alas lingkaran", contoh:"Caping, topi ulang tahun, es krim cone"}
+];
+/* Denah kampung (soal 23-25 kisi-kisi).
+   Baris atas: SD | Masjid | Lapangan — Baris bawah: Pos ronda | Rumah Doni | Gereja
+   Sisi bawah denah = arah depan. Jadi depan Masjid = Rumah Doni, kanan SD = Masjid. */
+const DENAH=[
+ {k:"school", name:"SD Harapan Kita"},
+ {k:"mosque", name:"Masjid"},
+ {k:"field", name:"Lapangan sepak bola"},
+ {k:"posronda", name:"Pos ronda"},
+ {k:"doni", name:"Rumah Doni"},
+ {k:"church", name:"Gereja"}
+];
+</script>
+<script>
+/* ===== Logika game ===== */
+const app=document.getElementById("app");
+const BEST_KEY="gmk2_best_v1";
+function getBest(){try{return JSON.parse(localStorage.getItem(BEST_KEY)||"{}");}catch(e){return {};}}
+function setBest(level,score){const b=getBest(); if(score>(b[level]||0)){b[level]=score; localStorage.setItem(BEST_KEY,JSON.stringify(b));}}
+let state={level:null, qs:[], idx:0, score:0, streak:0, bestStreak:0, answered:false};
+function shuffle(a){a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a;}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+/* --- bunyi (WebAudio, tanpa file eksternal) --- */
+let AC=null;
+function beep(f,dur,type,when){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)(); const o=AC.createOscillator(),g=AC.createGain(); o.type=type||"sine"; o.frequency.value=f; g.gain.setValueAtTime(.12,AC.currentTime+when); g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+when+dur); o.connect(g); g.connect(AC.destination); o.start(AC.currentTime+when); o.stop(AC.currentTime+when+dur);}catch(e){}}
+function sndOk(){beep(880,.14,"sine",0); beep(1318,.2,"sine",.12);}
+function sndNo(){beep(220,.22,"sawtooth",0); beep(160,.28,"sawtooth",.1);}
+function confetti(){const c=document.getElementById("confetti"); const colors=["#ff8a00","#1d9e57","#1f6fd6","#d63a8f","#ffc531"]; for(let i=0;i<50;i++){const el=document.createElement("i"); el.style.left=Math.random()*100+"vw"; el.style.background=colors[i%colors.length]; el.style.animationDuration=(1.8+Math.random()*1.6)+"s"; el.style.animationDelay=(Math.random()*.5)+"s"; c.appendChild(el); setTimeout(()=>el.remove(),4200);}}
+/* --- render visual soal --- */
+function visualHTML(v){
+  if(!v) return "";
+  if(v.t==="art") return '<div class="qvisual">'+art(v.k)+(v.label?'<span class="qlabel">'+esc(v.label)+'</span>':"")+'</div>';
+  if(v.t==="art2") return '<div class="qvisual"><div class="srow" style="display:flex;gap:18px">'+art(v.k1)+art(v.k2)+'</div><span class="qlabel">'+esc(v.l1)+' &nbsp;•&nbsp; '+esc(v.l2)+'</span></div>';
+  if(v.t==="grid"){
+    let h='<div class="qvisual"><div class="numgrid">';
+    GRID8.forEach((g,i)=>{h+='<div class="cell"><span class="no">'+(i+1)+'</span>'+shapeSVG(g[0]==="rect"?"rect":g[0], g[0]==="tri"?"#ffcf3f":g[0]==="circ"?"#ff6b6b":"#4da3ff")+'</div>';});
+    return h+'</div><span class="qlabel">Gambar bernomor 1 sampai 8</span></div>';
+  }
+  if(v.t==="num3"){
+    const items=[["cuboid","Balok"],["sphere","Bola"],["cone","Kerucut"]];
+    let h='<div class="qvisual"><div class="numgrid" style="grid-template-columns:repeat(3,1fr)">';
+    items.forEach((it,i)=>{h+='<div class="cell"><span class="no">'+(i+1)+'</span>'+art(it[0])+'</div>';});
+    return h+'</div><span class="qlabel">1 Balok • 2 Bola • 3 Kerucut</span></div>';
+  }
+  if(v.t==="pattern"){
+    let h='<div class="qvisual"><div class="pattern">';
+    v.items.forEach(it=>{h+='<div class="pitem">'+shapeSVG(it[0],it[1])+'</div>';});
+    return h+'<div class="qmark">?</div></div><span class="qlabel">Lengkapi polanya!</span></div>';
+  }
+  if(v.t==="patternArt"){
+    let h='<div class="qvisual"><div class="pattern">';
+    v.items.forEach(k=>{h+='<div class="pitem">'+art(k)+'</div>';});
+    return h+'<div class="qmark">?</div></div><span class="qlabel">Lengkapi polanya!</span></div>';
+  }
+  if(v.t==="dots"){
+    let h='<div class="qvisual"><div class="pattern">';
+    v.colors.forEach(c=>{h+='<div class="dot" style="background:'+c+'"></div>';});
+    return h+'<div class="qmark">?</div></div><span class="qlabel">Lengkapi polanya!</span></div>';
+  }
+  if(v.t==="table"){
+    return '<div class="qvisual"><table class="ciri"><tr><th>Nama bangun</th><th>Banyak sisi</th><th>Banyak titik sudut</th><th>Banyak sudut</th></tr><tr><td>Segitiga</td><td class="tanya">?</td><td>3</td><td>3</td></tr><tr><td>Segiempat</td><td>4</td><td>4</td><td>4</td></tr><tr><td>Lingkaran</td><td>0</td><td>0</td><td>0</td></tr></table><span class="qlabel">Sel bertanda ? yang ditanyakan</span></div>';
+  }
+  if(v.t==="sceneV"){
+    return '<div class="qvisual"><div class="scene"><div>'+art(v.top)+'</div><div class="cap">'+esc(v.topL)+'</div><div class="arrow">⬆</div><div>'+art(v.bot)+'</div><div class="cap">'+esc(v.botL)+'</div></div></div>';
+  }
+  if(v.t==="sceneH"){
+    return '<div class="qvisual"><div class="scene"><div class="srow"><div style="text-align:center">'+art(v.left)+'<div class="cap">'+esc(v.leftL)+'</div></div><div class="arrow">↔</div><div style="text-align:center">'+art(v.right)+'<div class="cap">'+esc(v.rightL)+'</div></div></div><span class="qlabel">Dilihat dari posisi pembaca</span></div></div>';
+  }
+  if(v.t==="denah"){
+    let h='<div class="qvisual"><div class="denah">';
+    DENAH.forEach(d=>{const hl=v.hl===d.k; h+='<div class="cell'+(hl?" hl":"")+'">'+art(d.k)+'<span>'+esc(d.name)+'</span>'+(hl?'<span class="ini">INI DIA</span>':"")+'</div>';});
+    h+='<div class="jalan">— Jalan —</div></div><div class="denah-cap">⬇ Sisi bawah denah = arah depan</div></div>';
+    return h;
+  }
+  return "";
+}
+/* --- layar beranda --- */
+function showHome(){
+  const best=getBest();
+  let h='<div class="card"><h2>Halo, Petualang Kecil! 👋</h2><p class="sub">Pilih level, jawab soalnya, kumpulkan bintang. Bu Burung Hantu akan membantumu kalau salah.</p><div class="row"><button class="btn blue" id="btnLearn" type="button">📖 Belajar Dulu</button><button class="btn ghost" id="btnAch" type="button">🏆 Prestasiku</button></div></div>';
+  LEVELS.forEach(l=>{
+    const n=l.id==="ujian"?12:Q[l.id].length;
+    const b=best[l.id];
+    h+='<button class="level" data-lv="'+l.id+'" type="button"><span class="ico" style="background:'+l.color+'">'+l.icon+'</span><span><b>'+esc(l.name)+'</b><span>'+esc(l.desc)+' • '+n+' soal</span></span><span class="best">'+(b!=null?"Skor terbaik<b>"+b+"</b>":"Belum main")+'</span></button>';
+  });
+  h+='<div class="card"><h2>Cara main</h2><p class="sub">1) Baca soal dan perhatikan gambarnya.<br>2) Pilih jawaban yang benar — jawabannya hanya kata, jadi harus diingat, bukan ditebak dari gambar.<br>3) Jawaban benar dapat 10 poin. Jawaban benar beruntun bikin api menyala!</p></div>';
+  app.innerHTML=h;
+  document.getElementById("btnLearn").onclick=showLearn;
+  document.getElementById("btnAch").onclick=showAch;
+  app.querySelectorAll(".level").forEach(b=>b.onclick=()=>startLevel(b.dataset.lv));
+}
+function showLearn(){
+  let h='<div class="card"><h2>📖 Belajar Dulu</h2><p class="sub">Ketuk kartu untuk membaliknya dan melihat ciri-cirinya.</p>';
+  LEARN.forEach((c,i)=>{
+    h+='<div class="flip" id="flip'+i+'"><div class="flip-in"><div class="face">'+art(c.k)+'<b>'+esc(c.name)+'</b><small>Ketuk untuk membalik</small></div><div class="face back"><b>'+esc(c.name)+'</b><p style="margin:6px 0">Ciri: '+esc(c.ciri)+'.</p><p style="margin:0">Contoh benda: '+esc(c.contoh)+'.</p></div></div></div>';
+  });
+  h+='<button class="btn" id="backHome" type="button" style="margin-top:14px">Mulai Main ▶</button></div>';
+  app.innerHTML=h;
+  LEARN.forEach((c,i)=>{document.getElementById("flip"+i).onclick=e=>e.currentTarget.classList.toggle("flipped");});
+  document.getElementById("backHome").onclick=showHome;
+}
+function showAch(){
+  const best=getBest();
+  let h='<div class="card"><h2>🏆 Prestasiku</h2><p class="sub">Skor terbaikmu di tiap level (tersimpan di HP ini).</p>';
+  LEVELS.forEach(l=>{const b=best[l.id]; const n=l.id==="ujian"?12:Q[l.id].length; h+='<p style="margin:8px 0"><b>'+esc(l.name)+'</b> — '+(b!=null?b+" / "+(n*10)+" poin":"belum dimainkan")+'</p>';});
+  h+='<button class="btn" id="backHome2" type="button" style="margin-top:10px">Kembali</button></div>';
+  app.innerHTML=h;
+  document.getElementById("backHome2").onclick=showHome;
+}
+/* --- bermain --- */
+function startLevel(lv){
+  let qs;
+  if(lv==="ujian"){
+    const pool=[].concat(Q.datar,Q.ruang,Q.pola,Q.posisi);
+    qs=Q.ujian.concat(shuffle(pool).slice(0,8));
+  } else qs=Q[lv].slice();
+  state={level:lv, qs:qs, idx:0, score:0, streak:0, bestStreak:0, answered:false};
+  renderQ();
+}
+function renderQ(){
+  const lv=LEVELS.find(l=>l.id===state.level);
+  const q=state.qs[state.idx];
+  const total=state.qs.length;
+  const pct=Math.round(state.idx/total*100);
+  let h='<div class="topbar"><button class="iconbtn" id="btnExit" type="button" aria-label="Keluar">✕</button><div class="progress"><i style="width:'+pct+'%"></i></div><span class="pill">'+(state.idx+1)+'/'+total+'</span></div>';
+  h+='<div class="scorebar"><span class="chip">'+lv.icon+' '+esc(lv.name)+'</span>'+(state.streak>=2?'<span class="chip streak">🔥 '+state.streak+' beruntun!</span>':"")+'<span class="chip" style="margin-left:auto">⭐ Skor '+state.score+'</span></div>';
+  h+='<div class="card"><div class="qtext">'+esc(q.q)+'</div>'+visualHTML(q.v);
+  h+='<div id="opts">';
+  q.o.forEach((opt,i)=>{h+='<button class="opt" data-i="'+i+'" type="button"><span class="huruf">'+String.fromCharCode(65+i)+'</span><span>'+esc(opt)+'</span></button>';});
+  h+='</div><div id="fb"></div></div>';
+  app.innerHTML=h;
+  document.getElementById("btnExit").onclick=()=>{if(confirm("Keluar dari level ini?")) showHome();};
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.i));
+}
+function answer(i){
+  if(state.answered) return;
+  state.answered=true;
+  const q=state.qs[state.idx];
+  const ok=i===q.a;
+  const btns=[...app.querySelectorAll(".opt")];
+  btns.forEach((b,bi)=>{
+    b.disabled=true;
+    if(bi===q.a) b.classList.add("correct");
+    else if(bi===i) b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+  if(ok){state.score+=10; state.streak++; state.bestStreak=Math.max(state.bestStreak,state.streak); sndOk();}
+  else{state.streak=0; sndNo();}
+  const last=state.idx===state.qs.length-1;
+  document.getElementById("fb").innerHTML='<div class="feedback '+(ok?"ok":"no")+'"><b>'+(ok?"Hebat! +10 ⭐":"Belum tepat")+'</b><p>'+esc(q.e)+'</p><button class="btn '+(ok?"green":"")+'" id="btnNext" type="button" style="margin-top:12px">'+(last?"Lihat Hasil 🏆":"Lanjut ▶")+'</button></div>';
+  document.getElementById("btnNext").onclick=()=>{
+    if(last) showResult(); else {state.idx++; state.answered=false; renderQ();}
+  };
+  const nb=document.getElementById("btnNext");
+  if(nb && nb.scrollIntoView) nb.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function showResult(){
+  const lv=LEVELS.find(l=>l.id===state.level);
+  const total=state.qs.length*10;
+  const pct=state.score/total;
+  const stars=pct>=0.9?3:pct>=0.6?2:pct>0?1:0;
+  setBest(state.level,state.score);
+  if(stars===3) confetti();
+  let h='<div class="card result"><div style="font-size:52px">🦉</div><h2>Selesai! Level '+esc(lv.name)+'</h2><div class="stars">'+"★".repeat(stars)+"☆".repeat(3-stars)+'</div><div class="bigscore">'+state.score+' / '+total+'</div><p class="sub">Jawaban benar beruntun terbanyak: '+state.bestStreak+'<br>'+(stars===3?"Sempurna! Kamu bintang matematika!":stars===2?"Hebat! Sedikit lagi sempurna.":stars===1?"Bagus! Ayo latihan lagi.":"Jangan menyerah, coba lagi ya!")+'</p><button class="btn green" id="btnAgain" type="button">Main Lagi 🔄</button><button class="btn" id="btnHome3" type="button" style="margin-top:10px">Pilih Level Lain</button></div>';
+  app.innerHTML=h;
+  document.getElementById("btnAgain").onclick=()=>startLevel(state.level);
+  document.getElementById("btnHome3").onclick=showHome;
+}
+/* --- pembaruan (cek rilis GitHub, gagal = diam-diam offline) --- */
+async function checkUpdate(manual){
+  const st=document.getElementById("updStatus");
+  try{
+    const r=await fetch("https://api.github.com/repos/"+REPO+"/releases/latest");
+    if(!r.ok) throw new Error("http "+r.status);
+    const j=await r.json();
+    const latest=String(j.tag_name||"").replace(/^v/,"");
+    const el=document.getElementById("updateBanner");
+    if(latest && latest!==APP_VERSION){
+      el.classList.remove("hidden");
+      el.innerHTML="Versi baru tersedia: v"+esc(latest)+" — unduh APK terbaru di halaman Rilis GitHub.";
+      if(st) st.textContent="Versi baru: v"+latest;
+    } else if(manual && st){ st.textContent="Sudah versi terbaru (v"+APP_VERSION+")."; }
+  }catch(e){ if(manual && st) st.textContent="Tidak bisa memeriksa (perlu internet)."; }
+}
+document.getElementById("checkUpdate").onclick=()=>checkUpdate(true);
+showHome();
+checkUpdate(false);
+</script>
+</body>
+</html>
